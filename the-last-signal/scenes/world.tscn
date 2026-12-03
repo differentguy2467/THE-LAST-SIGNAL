@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c2fr7c7qw5ojo"]
+
+[ext_resource type="PackedScene" uid="uid://dg58qecisut5" path="res://scenes/player.tscn" id="1_f3sb7"]
+
+[sub_resource type="TileSet" id="TileSet_l4b03"]
+
+[node name="World" type="Node2D" unique_id=1272321133]
+
+[node name="Player" parent="." unique_id=452495305 instance=ExtResource("1_f3sb7")]
+
+[node name="Ground" type="Polygon2D" parent="." unique_id=1778440175]
+z_index = -1
+color = Color(0.19053823, 0.43252143, 0.091055684, 1)
+polygon = PackedVector2Array(-1000, -1000, 1000, -1000, 1000, 1000, -1000, 1000)
+uv = PackedVector2Array(-125.19998, -7.5999985)
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=1188780419]
+tile_set = SubResource("TileSet_l4b03")

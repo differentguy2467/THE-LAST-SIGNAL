@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="THE LAST SIGNAL"
-run/main_scene="uid://dg58qecisut5"
+run/main_scene="uid://c2fr7c7qw5ojo"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
