@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dlegv0uxb6pyp"]
+
+[ext_resource type="Texture2D" uid="uid://hdqiq3v4yqis" path="res://assets/rpg-pixel-pack-main/environments/fog-cloud-effect.png" id="1_3ttg6"]
+
+[sub_resource type="Animation" id="Animation_71j4m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(150, 35)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.9999998, 2.6874998)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.6862745)]
+}
+
+[sub_resource type="Animation" id="Animation_k0juu"]
+resource_name = "mist_drift"
+length = 8.0
+loop_mode = 1
+step = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(150, 35), Vector2(382, 22)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.028328),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(3.9999998, 2.6874998), Vector2(4.7812495, 3.1875)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.0536633, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.49019608), Color(1, 1, 1, 0.56078434), Color(1, 1, 1, 0.4117647)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_71j4m"]
+_data = {
+&"RESET": SubResource("Animation_71j4m"),
+&"mist_drift": SubResource("Animation_k0juu")
+}
+
+[node name="Animated Fog" type="Node2D" unique_id=1370706640]
+z_index = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1107415060]
+modulate = Color(1, 1, 1, 0.6862745)
+self_modulate = Color(1.3045001, 1.3045001, 1.3045001, 1)
+z_index = 3
+position = Vector2(150, 35)
+scale = Vector2(3.9999998, 2.6874998)
+texture = ExtResource("1_3ttg6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1487372681]
+libraries/ = SubResource("AnimationLibrary_71j4m")
+autoplay = &"mist_drift"
