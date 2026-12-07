@@ -1,8 +1,7 @@
 
 extends CharacterBody2D
 
-@export var speed: float = 180.0
-
+@export var speed: float = 100.0
 func _physics_process(_delta):
 	var direction = Input.get_vector(
 		"move_left",
