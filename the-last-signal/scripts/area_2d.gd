@@ -1,0 +1,23 @@
+extends Area2D
+
+@onready var prompt = $"../../../UI/InteractionPrompt"
+
+var player_nearby = false
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+
+func _process(_delta):
+	if player_nearby and Input.is_action_just_pressed("interact"):
+		print("Exit interaction triggered")
+
+func _on_body_entered(body):
+	if body is CharacterBody2D:
+		player_nearby = true
+		prompt.show()
+
+func _on_body_exited(body):
+	if body is CharacterBody2D:
+		player_nearby = false
+		prompt.hide()

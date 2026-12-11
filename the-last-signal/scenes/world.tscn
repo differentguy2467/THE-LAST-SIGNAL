@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ctc1pt7uvydb0" path="res://assets/rpg-pixel-pack-main/environments/tilesets/village.png" id="2_rwgxs"]
 [ext_resource type="Texture2D" uid="uid://dqpegn4f4rgkl" path="res://assets/rpg-pixel-pack-main/environments/pixemith-free-nature-tileset/tileset/nature_tileset_4x.png" id="3_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://hdqiq3v4yqis" path="res://assets/rpg-pixel-pack-main/environments/fog-cloud-effect.png" id="4_k0juu"]
-[ext_resource type="PackedScene" uid="uid://dlegv0uxb6pyp" path="res://scenes/animated_fog.tscn" id="5_71j4m"]
+[ext_resource type="PackedScene" uid="uid://dlegv0uxb6pyp" path="res://scenes/environment/animated_fog.tscn" id="5_71j4m"]
 [ext_resource type="Texture2D" uid="uid://donlh76np3bev" path="res://assets/rpg-pixel-pack-main/environments/props/tree_palm.png" id="6_qfnet"]
 [ext_resource type="Texture2D" uid="uid://dw2mmhcvo3r3o" path="res://assets/rpg-pixel-pack-main/environments/props/tree_pine.png" id="7_i7141"]
 [ext_resource type="Texture2D" uid="uid://c6ejqcqy37kpq" path="res://assets/rpg-pixel-pack-main/environments/props/tree_dead.png" id="8_4mrxx"]
@@ -13,6 +13,10 @@
 [ext_resource type="Texture2D" uid="uid://b0dmjhm475j7t" path="res://assets/rpg-pixel-pack-main/environments/pixemith-free-nature-tileset/godot/tall_grass_sheet.png" id="11_e3hyu"]
 [ext_resource type="Texture2D" uid="uid://cixchicwxyy8i" path="res://assets/rpg-pixel-pack-main/environments/pixemith-free-nature-tileset/sprites/mushrooms.png" id="12_jhx03"]
 [ext_resource type="Texture2D" uid="uid://cruiish5a3h12" path="res://assets/rpg-pixel-pack-main/environments/pixemith-free-nature-tileset/sprites/log.png" id="13_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://mccdq80peci8" path="res://assets/rpg-pixel-pack-main/buildings/castles/castle_frost.png" id="14_o8fc1"]
+[ext_resource type="Texture2D" uid="uid://d0k4y0nvqv6ck" path="res://assets/rpg-pixel-pack-main/buildings/small_houses/house_small_cottage.png" id="15_xo05s"]
+[ext_resource type="Texture2D" uid="uid://be7pnbxu5dasm" path="res://assets/rpg-pixel-pack-main/buildings/wizard_towers/tower_dark.png" id="16_dss4m"]
+[ext_resource type="Texture2D" uid="uid://bp73b3mxs3mfs" path="res://assets/rpg-pixel-pack-main/buildings/inns/inn_tavern.png" id="17_7t5mc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
 size = Vector2(1330, 48)
@@ -1995,6 +1999,19 @@ texture = ExtResource("10_w7kh3")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/TREES/Trees_E/GTree10/StaticBody2D" unique_id=1871766991]
 polygon = PackedVector2Array(-4, 13, -5, 27, 5, 27, 5, 13)
 
+[node name="GTree12" type="Node2D" parent="Environment/TREES/Trees_E" unique_id=1632775833]
+position = Vector2(-307, 27)
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/TREES/Trees_E/GTree12" unique_id=1003743551]
+position = Vector2(0, -3.8146973e-06)
+scale = Vector2(0.859375, 0.859375)
+texture = ExtResource("10_w7kh3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/TREES/Trees_E/GTree12" unique_id=553262459]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/TREES/Trees_E/GTree12/StaticBody2D" unique_id=1090272166]
+polygon = PackedVector2Array(-4, 13, -5, 27, 5, 27, 5, 13)
+
 [node name="GTree11" type="Node2D" parent="Environment/TREES/Trees_E" unique_id=1667299476]
 position = Vector2(4, 196)
 
@@ -2298,3 +2315,59 @@ texture = ExtResource("13_o8fc1")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Details/Logs/log2/StaticBody2D" unique_id=2145783546]
 polygon = PackedVector2Array(-68, -100, -41, -100, -38, -98, -38, -93, -41, -91, -68, -91)
+
+[node name="Buildings" type="Node2D" parent="." unique_id=2071290414]
+z_index = 4
+
+[node name="B1" type="Node2D" parent="Buildings" unique_id=957562539]
+position = Vector2(-100, -428)
+
+[node name="Sprite2D" type="Sprite2D" parent="Buildings/B1" unique_id=615015657]
+modulate = Color(0.6364322, 0.6364322, 0.6364322, 0.9529412)
+position = Vector2(18, -6)
+scale = Vector2(0.5208333, 0.46875)
+texture = ExtResource("14_o8fc1")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Buildings/B1" unique_id=1819572234]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B1/StaticBody2D" unique_id=102572783]
+polygon = PackedVector2Array(-31, -17, -31, 36, -10, 36, 9, 36, 10, 13, 25, 13, 25, 35, 65, 36, 66, -16, 43, -16, 44, -2, 38, -2, 38, -26, -1, -27, -3, 0, -10, 0, -10, -18)
+
+[node name="B2" type="Node2D" parent="Buildings" unique_id=483722628]
+position = Vector2(58, -340)
+
+[node name="Sprite2D" type="Sprite2D" parent="Buildings/B2" unique_id=1427856802]
+modulate = Color(0.83574003, 0.83574003, 0.83574003, 1)
+position = Vector2(-5, -2)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("15_xo05s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Buildings/B2" unique_id=810781073]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B2/StaticBody2D" unique_id=1026515627]
+polygon = PackedVector2Array(-35, 30, -14, 30, -11, 30, -11, 15, 0, 15, 0, 29, 25, 29, 25, 2, -36, 1, -36, 31)
+
+[node name="B3" type="Node2D" parent="Buildings" unique_id=968352446]
+position = Vector2(-402, 189)
+
+[node name="Sprite2D" type="Sprite2D" parent="Buildings/B3" unique_id=1262825371]
+texture = ExtResource("16_dss4m")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Buildings/B3" unique_id=1438181416]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B3/StaticBody2D" unique_id=51955939]
+polygon = PackedVector2Array(-21, -29, -21, 73, -8, 78, -9, 59, 6, 57, 6, 76, 21, 74, 21, -30)
+
+[node name="B4" type="Node2D" parent="Buildings" unique_id=966419680]
+position = Vector2(-23, 98)
+
+[node name="Sprite2D" type="Sprite2D" parent="Buildings/B4" unique_id=887387530]
+position = Vector2(-1, -1.9073486e-06)
+scale = Vector2(0.534375, 0.5585938)
+texture = ExtResource("17_7t5mc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Buildings/B4" unique_id=1083711127]
+position = Vector2(5, 33)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B4/StaticBody2D" unique_id=889761911]
+polygon = PackedVector2Array(-43, -35, -43, -2, 30, -2, 30, -35)
