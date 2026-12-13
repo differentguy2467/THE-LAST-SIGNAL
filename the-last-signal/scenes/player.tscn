@@ -9,7 +9,7 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 radius = 6.0
 height = 14.0
 
-[node name="Player" type="CharacterBody2D" unique_id=452495305]
+[node name="Player" type="CharacterBody2D" unique_id=452495305 groups=["player"]]
 script = ExtResource("1_3vyb7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=800105113]

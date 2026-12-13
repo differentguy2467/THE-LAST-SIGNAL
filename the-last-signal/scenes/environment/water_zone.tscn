@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://1kmx2a2k4ubb"]
+
+[ext_resource type="Script" uid="uid://61f2kuftkonb" path="res://scripts/water_zone.gd" id="1_k4c1y"]
+
+[sub_resource type="GDScript" id="GDScript_7qyla"]
+
+[node name="WaterZone" type="Area2D" unique_id=852143148]
+script = ExtResource("1_k4c1y")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1408710100]
+polygon = PackedVector2Array(-2, -2, 10, -1, -1, 4)
+script = SubResource("GDScript_7qyla")
