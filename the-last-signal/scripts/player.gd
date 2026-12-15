@@ -4,14 +4,31 @@ extends CharacterBody2D
 @export var speed: float = 100.0
 @export var water_speed: float = 55.0
 @onready var animated_sprite: AnimatedSprite2D = $Sprite2D
+@onready var water_overlay: Sprite2D = $WaterOverlay
 
 var in_water: bool = false
 var last_direction: String = "down"
+var submerge_amount: float = 0.0
+var target_submerge: float = 0.0
 
 func set_in_water(value: bool):
 	in_water = value
+	
+	if in_water:
+		target_submerge = 0.5
+	else:
+		target_submerge = 0.0
 	 
-func _physics_process(_delta):
+func _physics_process(delta):
+	submerge_amount = move_toward(
+		submerge_amount,
+		target_submerge,
+		delta * 0.5
+	)
+	
+	water_overlay.visible = submerge_amount > 0.01
+	water_overlay.modulate.a = submerge_amount
+	
 	var direction = Input.get_vector(
 		"move_left",
 		"move_right",

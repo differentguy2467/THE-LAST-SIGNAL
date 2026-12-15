@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://d0k4y0nvqv6ck" path="res://assets/rpg-pixel-pack-main/buildings/small_houses/house_small_cottage.png" id="15_xo05s"]
 [ext_resource type="Texture2D" uid="uid://be7pnbxu5dasm" path="res://assets/rpg-pixel-pack-main/buildings/wizard_towers/tower_dark.png" id="16_dss4m"]
 [ext_resource type="Texture2D" uid="uid://bp73b3mxs3mfs" path="res://assets/rpg-pixel-pack-main/buildings/inns/inn_tavern.png" id="17_7t5mc"]
+[ext_resource type="Script" uid="uid://cirtrb6nn3boe" path="res://scenes/entrance_area.gd" id="18_2lf6f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
 size = Vector2(1330, 48)
@@ -2682,6 +2683,12 @@ texture = ExtResource("15_xo05s")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B2/StaticBody2D" unique_id=1026515627]
 polygon = PackedVector2Array(-35, 30, -14, 30, -11, 30, -11, 15, 0, 15, 0, 29, 25, 29, 25, 2, -36, 1, -36, 31)
 
+[node name="EntranceArea" type="Area2D" parent="Buildings/B2" unique_id=1648604842]
+script = ExtResource("18_2lf6f")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B2/EntranceArea" unique_id=1473790074]
+polygon = PackedVector2Array(-11, 15, -11, 30, -18, 30, -11, 40, 0, 40, 8, 30, 0, 29, 0, 15)
+
 [node name="B3" type="Node2D" parent="Buildings" unique_id=968352446]
 position = Vector2(-402, 189)
 
@@ -2706,6 +2713,9 @@ position = Vector2(5, 33)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B4/StaticBody2D" unique_id=889761911]
 polygon = PackedVector2Array(-43, -35, -43, -2, 30, -2, 30, -35)
+
+[connection signal="body_entered" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_entered"]
+[connection signal="body_exited" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_exited"]
 
 [editable path="Environment/WaterAnimation2/AnimatedWater/WaterZone"]
 [editable path="Environment/WaterAnimation2/AnimatedWater9/WaterZone"]
