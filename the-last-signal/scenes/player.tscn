@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://daw5rbgg0vx1m" path="res://assets/PostApocalypse_AssetPack_v1.1.2/Character/Main/Run/Character_side_run-Sheet6.png" id="5_fjrip"]
 [ext_resource type="Texture2D" uid="uid://pm85xqcuhmi1" path="res://assets/PostApocalypse_AssetPack_v1.1.2/Character/Main/Run/Character_up_run-Sheet6.png" id="6_smehm"]
 [ext_resource type="Texture2D" uid="uid://cqvy5yo7yl3fv" path="res://assets/rpg-pixel-pack-main/environments/pixemith-free-nature-tileset/tileset/tiles/water_3.png" id="7_fjrip"]
+[ext_resource type="PackedScene" uid="uid://cgm0qbp2oa66j" path="res://scenes/player_hud.tscn" id="8_smehm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -263,7 +264,7 @@ animation = &"idle"
 shape = SubResource("CapsuleShape2D_einn8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1400710220]
-zoom = Vector2(1.75, 1.75)
+zoom = Vector2(2, 2)
 limit_enabled = false
 limit_left = 0
 limit_top = 0
@@ -276,3 +277,5 @@ z_index = 1
 position = Vector2(-1.1920929e-07, 5.5)
 scale = Vector2(0.75, 0.31250003)
 texture = ExtResource("7_fjrip")
+
+[node name="PlayerHUD" parent="." unique_id=187095278 instance=ExtResource("8_smehm")]

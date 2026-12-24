@@ -5,6 +5,11 @@ extends CharacterBody2D
 @export var water_speed: float = 55.0
 @onready var animated_sprite: AnimatedSprite2D = $Sprite2D
 @onready var water_overlay: Sprite2D = $WaterOverlay
+@onready var player_hud = $PlayerHUD
+@export var max_health: float = 100.0
+var health: float = 100.0
+@export var max_energy: float = 100.0
+var energy: float = 100.0
 
 var in_water: bool = false
 var last_direction: String = "down"
@@ -62,4 +67,12 @@ func update_animation(direction: Vector2):
 			
 	animated_sprite.play("walk_" + last_direction)
 	
-	
+func update_player_hud():
+	player_hud.update_hud(
+		health,
+		max_health,
+		energy,
+		max_energy
+	)
+func _ready():
+	update_player_hud()

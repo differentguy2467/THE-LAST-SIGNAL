@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cgm0qbp2oa66j"]
+
+[ext_resource type="Script" uid="uid://crjmqvjs0vscw" path="res://scenes/player_hud.gd" id="1_mlvnn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pulgh"]
+bg_color = Color(0.1254902, 0.13725491, 0.14901961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3137255, 0.32941177, 0.3529412, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mlvnn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iraov"]
+bg_color = Color(0.7954367, 0, 0.19373843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_einn8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4b03"]
+bg_color = Color(0.01934991, 0.67585105, 0.7543054, 1)
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=187095278]
+script = ExtResource("1_mlvnn")
+
+[node name="HUDContainer" type="Control" parent="." unique_id=1649744005]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HUDContainer" unique_id=2994351]
+custom_minimum_size = Vector2(220, 90)
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 280.0
+offset_bottom = 125.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pulgh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDContainer/PanelContainer" unique_id=438627537]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="HUDContainer/PanelContainer/VBoxContainer" unique_id=1224676453]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "SURVIVOR STATUS"
+
+[node name="HealthRow" type="HBoxContainer" parent="HUDContainer/PanelContainer/VBoxContainer" unique_id=1150225788]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="HUDContainer/PanelContainer/VBoxContainer/HealthRow" unique_id=223978701]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "HEALTH"
+
+[node name="HealthBar" type="ProgressBar" parent="HUDContainer/PanelContainer/VBoxContainer/HealthRow" unique_id=528633276]
+custom_minimum_size = Vector2(130, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_mlvnn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_iraov")
+value = 100.0
+show_percentage = false
+
+[node name="EnergyRow" type="HBoxContainer" parent="HUDContainer/PanelContainer/VBoxContainer" unique_id=907371868]
+layout_mode = 2
+
+[node name="EnergyLabel" type="Label" parent="HUDContainer/PanelContainer/VBoxContainer/EnergyRow" unique_id=2030160760]
+custom_minimum_size = Vector2(55, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "ENERGY"
+
+[node name="EnergyBar" type="ProgressBar" parent="HUDContainer/PanelContainer/VBoxContainer/EnergyRow" unique_id=470935148]
+custom_minimum_size = Vector2(130, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_einn8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_l4b03")
+value = 100.0
+show_percentage = false
