@@ -251,7 +251,10 @@ animations = [{
 radius = 8.0
 height = 20.0
 
-[node name="Player" type="CharacterBody2D" unique_id=452495305 groups=["player"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_l4b03"]
+radius = 15.0
+
+[node name="Player" type="CharacterBody2D" unique_id=452495305 groups=["interactables", "player"]]
 script = ExtResource("1_3vyb7")
 speed = 80.0
 water_speed = 40.0
@@ -279,3 +282,9 @@ scale = Vector2(0.75, 0.31250003)
 texture = ExtResource("7_fjrip")
 
 [node name="PlayerHUD" parent="." unique_id=187095278 instance=ExtResource("8_smehm")]
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=787455904 groups=["interactables", "player"]]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=67454057 groups=["interactables", "player"]]
+shape = SubResource("CircleShape2D_l4b03")

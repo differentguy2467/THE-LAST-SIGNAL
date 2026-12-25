@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://6se10kfsxbfw"]
+
+[ext_resource type="Script" uid="uid://dolkfwlakbwam" path="res://scripts/collectible_item.gd" id="1_qt8tv"]
+[ext_resource type="Texture2D" uid="uid://b8uxyvko3cg5i" path="res://assets/rpg-pixel-pack-main/equipment/key.png" id="2_qt8tv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s5oeu"]
+
+[node name="CollectibleItem" type="Area2D" unique_id=1459879103 groups=["interactables"]]
+collision_layer = 2
+script = ExtResource("1_qt8tv")
+item_id = "key"
+item_name = "Old Key"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=134904273]
+scale = Vector2(0.3628128, 0.31695306)
+texture = ExtResource("2_qt8tv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968169284]
+shape = SubResource("RectangleShape2D_s5oeu")

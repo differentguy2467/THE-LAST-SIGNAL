@@ -25,28 +25,36 @@ func set_in_water(value: bool):
 		target_submerge = 0.0
 	 
 func _physics_process(delta):
+
+	update_nearest_interactable()
+
+	if Input.is_action_just_pressed("interact"):
+		if current_interactable != null:
+			current_interactable.call("interact", self)
+
 	submerge_amount = move_toward(
 		submerge_amount,
 		target_submerge,
 		delta * 0.5
 	)
-	
+
 	water_overlay.visible = submerge_amount > 0.01
 	water_overlay.modulate.a = submerge_amount
-	
+
 	var direction = Input.get_vector(
 		"move_left",
 		"move_right",
 		"move_up",
 		"move_down"
 	)
+
 	var current_speed = water_speed if in_water else speed
-	
-	
+
 	velocity = direction * current_speed
 	move_and_slide()
-	
+
 	update_animation(direction)
+	
 	
 func update_animation(direction: Vector2):
 	if direction == Vector2.ZERO:
@@ -76,3 +84,23 @@ func update_player_hud():
 	)
 func _ready():
 	update_player_hud()
+
+@onready var interaction_area: Area2D = $InteractionArea
+
+var nearby_interactables: Array[Area2D] = []
+var current_interactable: Area2D = null
+
+func update_nearest_interactable():
+	current_interactable = null
+	var closest_distance = INF
+	
+	for area in interaction_area.get_overlapping_areas():
+		if not area.is_in_group("interactables"):
+			continue
+			
+		var distance = global_position.distance_to(area.global_position)
+		
+		if distance < closest_distance:
+			closest_distance = distance
+			current_interactable = area
+			

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bg1ogforuy1pl"]
+
+[ext_resource type="Script" uid="uid://uym6hffhd04d" path="res://scripts/research_document.gd" id="1_8niol"]
+[ext_resource type="Texture2D" uid="uid://bib2lrsmqr3ed" path="res://assets/rpg-pixel-pack-main/equipment/note1.png" id="2_0s4iv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_einn8"]
+
+[node name="ResearchDocument" type="Area2D" unique_id=533765448 groups=["interactables"]]
+collision_layer = 2
+script = ExtResource("1_8niol")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=243663252]
+position = Vector2(-4.7683716e-07, 0.50000083)
+scale = Vector2(0.04608295, 0.051903117)
+texture = ExtResource("2_0s4iv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038960393]
+shape = SubResource("RectangleShape2D_einn8")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://tkv7hv7i5458"]
+
+[ext_resource type="Script" uid="uid://de60esugjosha" path="res://scripts/interactable_object.gd" id="1_gknyc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4b03"]
+
+[node name="InteractableObject" type="Area2D" unique_id=2135594355 groups=["interactables"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_gknyc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=785161424]
+position = Vector2(2.3841858e-07, 2.3841858e-07)
+scale = Vector2(0.15625, 0.15625)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=285907272]
+shape = SubResource("RectangleShape2D_l4b03")

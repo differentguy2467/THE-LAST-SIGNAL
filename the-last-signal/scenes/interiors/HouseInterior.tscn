@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://3wqvsqxbntok"]
 
 [ext_resource type="Texture2D" uid="uid://buo54sw8ym6d5" path="res://assets/rpg-pixel-pack-main/interiors/tileset/interior_tileset.png" id="1_jsauw"]
+[ext_resource type="Script" uid="uid://bx6h30lcp5563" path="res://scripts/house_interior.gd" id="1_s6ei7"]
 [ext_resource type="Texture2D" uid="uid://d33aao2agi4xn" path="res://assets/rpg-pixel-pack-main/animations/doors/door_wood.png" id="2_cfvtr"]
 [ext_resource type="PackedScene" uid="uid://dg58qecisut5" path="res://scenes/player.tscn" id="2_ob7w3"]
 [ext_resource type="Texture2D" uid="uid://cy0vdw5vqbiyy" path="res://assets/rpg-pixel-pack-main/furniture/beds/bed_double.png" id="2_qdduc"]
@@ -31,6 +32,8 @@
 [ext_resource type="Texture2D" uid="uid://mummfxdtuciv" path="res://assets/rpg-pixel-pack-main/furniture/decorations/rug_blue.png" id="23_gssd6"]
 [ext_resource type="Texture2D" uid="uid://cvyvugln0muy7" path="res://assets/rpg-pixel-pack-main/furniture/decorations/vase_amphora.png" id="25_ggst3"]
 [ext_resource type="Texture2D" uid="uid://daqht8m0anbeb" path="res://assets/pixel-weather-overlays_free_v1.0/pixel-weather-overlays_free_v1.0/Aseprite_Sources/weather_fog_dithered_128x128_16f.png" id="30_w6w40"]
+[ext_resource type="PackedScene" uid="uid://belg1rdpubx1b" path="res://scenes/interaction/collectible_item.tscn" id="33_qvd1f"]
+[ext_resource type="PackedScene" uid="uid://bg1ogforuy1pl" path="res://scenes/research_document.tscn" id="34_4eu4k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cfvtr"]
 texture = ExtResource("1_jsauw")
@@ -304,6 +307,7 @@ size = Vector2(29, 56)
 
 [node name="HouseInterior" type="Node2D" unique_id=1312933283]
 modulate = Color(0.9276914, 0.99293166, 0.9178787, 1)
+script = ExtResource("1_s6ei7")
 metadata/_edit_horizontal_guides_ = [29.0]
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=27593280]
@@ -636,3 +640,13 @@ position = Vector2(5.84375, -0.47375488)
 scale = Vector2(1.0098214, 0.9985816)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(-588, -329, -587, -144, -595, 371, 517, 364, 322.98407, 183.73436, -340, 189, -333, -184, 322.98407, -185.78976, 317.04242, 182.73294, 525, 363, 518, -3, 510, -334, 190, -323, -298, -327)
+
+[node name="HouseEntrySpawn" type="Marker2D" parent="." unique_id=60902659]
+position = Vector2(1, 164)
+
+[node name="CollectibleItem" parent="." unique_id=1459879103 instance=ExtResource("33_qvd1f")]
+z_index = 5
+position = Vector2(-173, 115)
+
+[node name="ResearchDocument" parent="." unique_id=533765448 instance=ExtResource("34_4eu4k")]
+position = Vector2(128, -97)

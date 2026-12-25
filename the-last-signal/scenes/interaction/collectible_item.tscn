@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://belg1rdpubx1b"]
+
+[ext_resource type="Script" uid="uid://dolkfwlakbwam" path="res://scripts/collectible_item.gd" id="1_8hqcm"]
+[ext_resource type="Texture2D" uid="uid://rglnqvh51rf7" path="res://assets/rpg-pixel-pack-main/animations/torches/torch_stand.png" id="2_f3bow"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rreok"]
+atlas = ExtResource("2_f3bow")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clgcx"]
+atlas = ExtResource("2_f3bow")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymoi4"]
+atlas = ExtResource("2_f3bow")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iid26"]
+atlas = ExtResource("2_f3bow")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l4b03"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rreok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clgcx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymoi4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iid26")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s5oeu"]
+
+[node name="CollectibleItem" type="Area2D" unique_id=1459879103 groups=["interactables"]]
+collision_layer = 2
+script = ExtResource("1_8hqcm")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2143328858]
+position = Vector2(-9.536743e-07, 1)
+scale = Vector2(0.7656256, 0.75390613)
+sprite_frames = SubResource("SpriteFrames_l4b03")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968169284]
+shape = SubResource("RectangleShape2D_s5oeu")

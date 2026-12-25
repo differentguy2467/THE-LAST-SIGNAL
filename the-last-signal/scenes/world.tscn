@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c2fr7c7qw5ojo"]
 
+[ext_resource type="Script" uid="uid://dbmhcwljwdflj" path="res://scripts/world.gd" id="1_7iits"]
 [ext_resource type="PackedScene" uid="uid://dg58qecisut5" path="res://scenes/player.tscn" id="1_f3sb7"]
 [ext_resource type="Texture2D" uid="uid://xvcdjsmddioq" path="res://assets/rpg-pixel-pack-main/animations/water/water.png" id="2_lakw3"]
 [ext_resource type="Texture2D" uid="uid://ctc1pt7uvydb0" path="res://assets/rpg-pixel-pack-main/environments/tilesets/village.png" id="2_rwgxs"]
@@ -19,7 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://d0k4y0nvqv6ck" path="res://assets/rpg-pixel-pack-main/buildings/small_houses/house_small_cottage.png" id="15_xo05s"]
 [ext_resource type="Texture2D" uid="uid://be7pnbxu5dasm" path="res://assets/rpg-pixel-pack-main/buildings/wizard_towers/tower_dark.png" id="16_dss4m"]
 [ext_resource type="Texture2D" uid="uid://bp73b3mxs3mfs" path="res://assets/rpg-pixel-pack-main/buildings/inns/inn_tavern.png" id="17_7t5mc"]
-[ext_resource type="Script" uid="uid://cirtrb6nn3boe" path="res://scenes/entrance_area.gd" id="18_2lf6f"]
+[ext_resource type="Script" uid="uid://cirtrb6nn3boe" path="res://scripts/entrance_area.gd" id="18_2lf6f"]
+[ext_resource type="PackedScene" uid="uid://tkv7hv7i5458" path="res://scenes/interaction/interactable_object.tscn" id="22_oo54l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
 size = Vector2(1330, 48)
@@ -1205,6 +1207,7 @@ texture = ExtResource("3_4wyf3")
 sources/1 = SubResource("TileSetAtlasSource_4wyf3")
 
 [node name="World" type="Node2D" unique_id=1272321133]
+script = ExtResource("1_7iits")
 
 [node name="Player" parent="." unique_id=452495305 instance=ExtResource("1_f3sb7")]
 z_index = 5
@@ -2689,6 +2692,9 @@ script = ExtResource("18_2lf6f")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B2/EntranceArea" unique_id=1473790074]
 polygon = PackedVector2Array(-11, 15, -11, 30, -18, 30, -11, 40, 0, 40, 8, 30, 0, 29, 0, 15)
 
+[node name="HouseExitSpawn" type="Marker2D" parent="Buildings/B2" unique_id=289722992]
+position = Vector2(-6, 35)
+
 [node name="B3" type="Node2D" parent="Buildings" unique_id=968352446]
 position = Vector2(-402, 189)
 
@@ -2713,6 +2719,9 @@ position = Vector2(5, 33)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B4/StaticBody2D" unique_id=889761911]
 polygon = PackedVector2Array(-43, -35, -43, -2, 30, -2, 30, -35)
+
+[node name="InteractableObject" parent="." unique_id=2135594355 instance=ExtResource("22_oo54l")]
+z_index = 6
 
 [connection signal="body_entered" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_exited"]
