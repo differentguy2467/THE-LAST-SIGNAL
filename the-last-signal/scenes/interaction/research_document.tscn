@@ -16,3 +16,13 @@ texture = ExtResource("2_0s4iv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038960393]
 shape = SubResource("RectangleShape2D_einn8")
+
+[node name="Label" type="Label" parent="." unique_id=1351617693]
+custom_minimum_size = Vector2(10, 5)
+offset_left = -11.0
+offset_top = -13.0
+offset_right = 12.0
+offset_bottom = -5.0
+theme_override_font_sizes/font_size = 5
+text = "E to Read"
+horizontal_alignment = 1

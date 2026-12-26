@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dpwllsuwuaual"]
+
+[ext_resource type="Script" uid="uid://b32s01nkj8lkc" path="res://scripts/door_interaction.gd" id="2_xbox1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1r1vf"]
+size = Vector2(31, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ffmcq"]
+size = Vector2(5700001, 6100000.5)
+
+[node name="LockedDoor" type="StaticBody2D" unique_id=570662034]
+
+[node name="DoorVisual" type="Polygon2D" parent="." unique_id=1182382778]
+modulate = Color(0.55916464, 0.39052993, 0.22279015, 1)
+polygon = PackedVector2Array(-16, -24, 16, -24, 16, 24, -16, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=503961700]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_1r1vf")
+
+[node name="DoorInteraction" type="Area2D" parent="." unique_id=79292973 groups=["interactables"]]
+scale = Vector2(1e-05, 1e-05)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_xbox1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorInteraction" unique_id=851128652]
+position = Vector2(50000.004, -49999.96)
+shape = SubResource("RectangleShape2D_ffmcq")

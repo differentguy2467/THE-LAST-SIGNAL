@@ -2692,9 +2692,6 @@ script = ExtResource("18_2lf6f")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B2/EntranceArea" unique_id=1473790074]
 polygon = PackedVector2Array(-11, 15, -11, 30, -18, 30, -11, 40, 0, 40, 8, 30, 0, 29, 0, 15)
 
-[node name="HouseExitSpawn" type="Marker2D" parent="Buildings/B2" unique_id=289722992]
-position = Vector2(-6, 35)
-
 [node name="B3" type="Node2D" parent="Buildings" unique_id=968352446]
 position = Vector2(-402, 189)
 
@@ -2719,6 +2716,9 @@ position = Vector2(5, 33)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B4/StaticBody2D" unique_id=889761911]
 polygon = PackedVector2Array(-43, -35, -43, -2, 30, -2, 30, -35)
+
+[node name="HouseExitSpawn" type="Marker2D" parent="." unique_id=289722992]
+position = Vector2(52, -305)
 
 [node name="InteractableObject" parent="." unique_id=2135594355 instance=ExtResource("22_oo54l")]
 z_index = 6

@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://db3kd7p3cu848"]
+
+[ext_resource type="Script" uid="uid://d375lkgp22d2b" path="res://scripts/research_panel.gd" id="1_afmna"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8ju1"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Animation" id="Animation_afmna"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.59607846, 0.59607846, 0.59607846, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0dbuo"]
+resource_name = "close"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.59607846, 0.59607846, 0.59607846, 1), Color(0.59607846, 0.59607846, 0.59607846, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2hbnh"]
+resource_name = "open"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.59607846, 0.59607846, 0.59607846, 0), Color(0.59607846, 0.59607846, 0.59607846, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0dbuo"]
+_data = {
+&"RESET": SubResource("Animation_afmna"),
+&"close": SubResource("Animation_0dbuo"),
+&"open": SubResource("Animation_2hbnh")
+}
+
+[node name="ResearchPanel" type="CanvasLayer" unique_id=375546327 groups=["research_panel"]]
+script = ExtResource("1_afmna")
+
+[node name="Panel" type="Panel" parent="." unique_id=1602612285]
+modulate = Color(0.59607846, 0.59607846, 0.59607846, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o8ju1")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=43411286]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 35
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 35
+theme_override_constants/margin_bottom = 35
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=1391016016]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=441689212]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Research Log
+"
+
+[node name="ResearchDate" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=475117390]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Unknown Date"
+
+[node name="HSeparator" type="HSeparator" parent="Panel/MarginContainer/VBoxContainer" unique_id=1322930120]
+layout_mode = 2
+
+[node name="ResearchText" type="RichTextLabel" parent="Panel/MarginContainer/VBoxContainer" unique_id=50742456]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/paragraph_separation = 0
+bbcode_enabled = true
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="Panel/MarginContainer/VBoxContainer" unique_id=926067633]
+layout_mode = 2
+text = "CLOSE"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1808521829]
+libraries/ = SubResource("AnimationLibrary_0dbuo")

@@ -8,7 +8,7 @@
 [node name="CollectibleItem" type="Area2D" unique_id=1459879103 groups=["interactables"]]
 collision_layer = 2
 script = ExtResource("1_qt8tv")
-item_id = "key"
+item_id = "outskirts_key"
 item_name = "Old Key"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=134904273]
@@ -17,3 +17,12 @@ texture = ExtResource("2_qt8tv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1968169284]
 shape = SubResource("RectangleShape2D_s5oeu")
+
+[node name="Label" type="Label" parent="." unique_id=1116131924]
+custom_minimum_size = Vector2(10, 5)
+offset_left = -12.0
+offset_top = -10.0
+offset_right = 15.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 5
+text = "E to Pickup"

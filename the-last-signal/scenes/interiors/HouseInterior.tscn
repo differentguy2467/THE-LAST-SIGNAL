@@ -32,8 +32,6 @@
 [ext_resource type="Texture2D" uid="uid://mummfxdtuciv" path="res://assets/rpg-pixel-pack-main/furniture/decorations/rug_blue.png" id="23_gssd6"]
 [ext_resource type="Texture2D" uid="uid://cvyvugln0muy7" path="res://assets/rpg-pixel-pack-main/furniture/decorations/vase_amphora.png" id="25_ggst3"]
 [ext_resource type="Texture2D" uid="uid://daqht8m0anbeb" path="res://assets/pixel-weather-overlays_free_v1.0/pixel-weather-overlays_free_v1.0/Aseprite_Sources/weather_fog_dithered_128x128_16f.png" id="30_w6w40"]
-[ext_resource type="PackedScene" uid="uid://belg1rdpubx1b" path="res://scenes/interaction/collectible_item.tscn" id="33_qvd1f"]
-[ext_resource type="PackedScene" uid="uid://bg1ogforuy1pl" path="res://scenes/research_document.tscn" id="34_4eu4k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cfvtr"]
 texture = ExtResource("1_jsauw")
@@ -643,10 +641,3 @@ polygon = PackedVector2Array(-588, -329, -587, -144, -595, 371, 517, 364, 322.98
 
 [node name="HouseEntrySpawn" type="Marker2D" parent="." unique_id=60902659]
 position = Vector2(1, 164)
-
-[node name="CollectibleItem" parent="." unique_id=1459879103 instance=ExtResource("33_qvd1f")]
-z_index = 5
-position = Vector2(-173, 115)
-
-[node name="ResearchDocument" parent="." unique_id=533765448 instance=ExtResource("34_4eu4k")]
-position = Vector2(128, -97)
