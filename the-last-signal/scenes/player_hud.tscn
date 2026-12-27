@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cgm0qbp2oa66j"]
 
 [ext_resource type="Script" uid="uid://crjmqvjs0vscw" path="res://scripts/player_hud.gd" id="1_mlvnn"]
+[ext_resource type="Script" uid="uid://cla3vjbv5wxec" path="res://scripts/inventory_ui.gd" id="2_iraov"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pulgh"]
 bg_color = Color(0.1254902, 0.13725491, 0.14901961, 1)
@@ -27,6 +28,96 @@ bg_color = Color(0.7954367, 0, 0.19373843, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4b03"]
 bg_color = Color(0.01934991, 0.67585105, 0.7543054, 1)
+
+[sub_resource type="Animation" id="Animation_iraov"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.94, 0.94)]
+}
+
+[sub_resource type="Animation" id="Animation_or0tx"]
+resource_name = "close_inventory"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.94, 0.94)]
+}
+
+[sub_resource type="Animation" id="Animation_er5qu"]
+resource_name = "open_inventory"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.03333333, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.94, 0.94), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_or0tx"]
+_data = {
+&"RESET": SubResource("Animation_iraov"),
+&"close_inventory": SubResource("Animation_or0tx"),
+&"open_inventory": SubResource("Animation_er5qu")
+}
 
 [node name="PlayerHUD" type="CanvasLayer" unique_id=187095278]
 script = ExtResource("1_mlvnn")
@@ -90,3 +181,64 @@ theme_override_styles/background = SubResource("StyleBoxFlat_einn8")
 theme_override_styles/fill = SubResource("StyleBoxFlat_l4b03")
 value = 100.0
 show_percentage = false
+
+[node name="InventoryPanel" type="PanelContainer" parent="HUDContainer" unique_id=132997347]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(480, 350)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.94, 0.94)
+script = ExtResource("2_iraov")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUDContainer/InventoryPanel" unique_id=1667061548]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUDContainer/InventoryPanel/MarginContainer" unique_id=933511060]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer" unique_id=2130151572]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1731109923]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "INVENTORY
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=446219972]
+layout_mode = 2
+text = "X"
+
+[node name="HSeparator" type="HSeparator" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer" unique_id=241939834]
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer" unique_id=1118351044]
+layout_mode = 2
+text = "Your Inventory is empty."
+
+[node name="Itemgrid" type="GridContainer" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer" unique_id=1681645398]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="InventoryAnimation" type="AnimationPlayer" parent="HUDContainer/InventoryPanel" unique_id=628256618]
+libraries/ = SubResource("AnimationLibrary_or0tx")

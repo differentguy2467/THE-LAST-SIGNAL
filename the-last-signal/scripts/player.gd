@@ -55,7 +55,11 @@ func _physics_process(delta):
 
 	update_animation(direction)
 	
-	
+	if Input.is_action_just_pressed("toggle_torch"):
+		toggle_torch()
+		
+	update_torch_position()
+
 func update_animation(direction: Vector2):
 	if direction == Vector2.ZERO:
 		animated_sprite.play("idle")
@@ -103,4 +107,32 @@ func update_nearest_interactable():
 		if distance < closest_distance:
 			closest_distance = distance
 			current_interactable = area
-			
+
+var torch_equipped: bool = false
+
+@onready var equipped_torch = $EquippedTorch
+
+func toggle_torch():
+
+	if not GameManager.has_item("torch"):
+		print("You don't have a torch.")
+		return
+		
+	torch_equipped = not torch_equipped
+	equipped_torch.visible = torch_equipped
+	
+	if torch_equipped:
+		print("Torch Equipped.")
+	else:
+		print("Torch Unequipped.")
+
+func update_torch_position():
+	match last_direction:
+		"down":
+			equipped_torch.position = Vector2(1,0)
+		"up":
+			equipped_torch.position = Vector2(1,-2)
+		"left":
+			equipped_torch.position = Vector2(-10,0)
+		"right":
+			equipped_torch.position = Vector2(1,0)

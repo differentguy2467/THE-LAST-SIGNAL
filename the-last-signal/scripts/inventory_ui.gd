@@ -1,0 +1,87 @@
+extends PanelContainer
+
+@onready var item_grid: GridContainer = $MarginContainer/VBoxContainer/Itemgrid
+@onready var empty_label: Label = $MarginContainer/VBoxContainer/EmptyLabel
+@onready var close_button: Button = $MarginContainer/VBoxContainer/HBoxContainer/CloseButton
+@onready var inventory_animation = $InventoryAnimation
+
+func _ready():
+	visible = false
+	
+	GameManager.inventory_changed.connect(refresh_inventory)
+	
+	close_button.pressed.connect(close_inventory)
+	
+	refresh_inventory()
+	
+	pivot_offset = size / 2
+	modulate.a = 0.0
+	scale = Vector2(0.94, 0.94)
+	
+func open_inventory():
+	visible = true
+	refresh_inventory()
+	inventory_animation.play("open_inventory")
+	
+func close_inventory():
+	if not visible:
+		return
+		
+	inventory_animation.play("close_inventory")
+	await inventory_animation.animation_finished
+	visible = false
+	
+	if visible:
+		refresh_inventory()
+	
+func refresh_inventory():
+	for child in item_grid.get_children():
+		child.queue_free()
+		
+	var inventory = GameManager.inventory
+	
+	empty_label.visible = inventory.is_empty()
+	item_grid.visible = not inventory.is_empty()
+	
+	for item_id in inventory:
+		var amount = inventory[item_id]
+		create_item_slot(item_id, amount)
+	
+func toggle_inventory():
+	if visible:
+		close_inventory()
+	else:
+		open_inventory()
+
+func create_item_slot(item_id: String, amount: int):
+	var slot = PanelContainer.new()
+	slot.custom_minimum_size = Vector2(95, 90)
+	
+	var slot_style = StyleBoxFlat.new()
+	slot_style.bg_color = Color("#252d32")
+	slot_style.border_color = Color("#65747b")
+	
+	slot_style.set_border_width_all(2)
+	slot_style.set_corner_radius_all(5)
+	
+	slot.add_theme_stylebox_override("panel", slot_style)
+	
+	var content = VBoxContainer.new()
+	content.alignment = BoxContainer.ALIGNMENT_CENTER
+	content.add_theme_constant_override("separation", 5)
+	
+	var item_name = Label.new()
+	item_name.text = item_id.replace("_", " ").capitalize()
+	item_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item_name.add_theme_font_size_override("font_size", 14)
+	
+	var item_amount = Label.new()
+	item_amount.text = "x" + str(amount)
+	item_amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item_amount.add_theme_font_size_override("font_size", 12)
+	
+	slot.add_child(content)
+	content.add_child(item_name)
+	content.add_child(item_amount)
+	
+	item_grid.add_child(slot)

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://pm85xqcuhmi1" path="res://assets/PostApocalypse_AssetPack_v1.1.2/Character/Main/Run/Character_up_run-Sheet6.png" id="6_smehm"]
 [ext_resource type="Texture2D" uid="uid://cqvy5yo7yl3fv" path="res://assets/rpg-pixel-pack-main/environments/pixemith-free-nature-tileset/tileset/tiles/water_3.png" id="7_fjrip"]
 [ext_resource type="PackedScene" uid="uid://cgm0qbp2oa66j" path="res://scenes/player_hud.tscn" id="8_smehm"]
+[ext_resource type="Texture2D" uid="uid://rglnqvh51rf7" path="res://assets/rpg-pixel-pack-main/animations/torches/torch_stand.png" id="9_ur7pv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_g2els")
@@ -254,6 +255,53 @@ height = 20.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_l4b03"]
 radius = 15.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_487ah"]
+atlas = ExtResource("9_ur7pv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md1ol"]
+atlas = ExtResource("9_ur7pv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj30b"]
+atlas = ExtResource("9_ur7pv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jc3p3"]
+atlas = ExtResource("9_ur7pv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smehm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_487ah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md1ol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bj30b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jc3p3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_jej6c"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3v2ag"]
+gradient = SubResource("Gradient_jej6c")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="Player" type="CharacterBody2D" unique_id=452495305 groups=["interactables", "player"]]
 script = ExtResource("1_3vyb7")
 speed = 80.0
@@ -288,3 +336,21 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=67454057 groups=["interactables", "player"]]
 shape = SubResource("CircleShape2D_l4b03")
+
+[node name="EquippedTorch" type="Node2D" parent="." unique_id=1038516985]
+visible = false
+
+[node name="TorchSprite" type="AnimatedSprite2D" parent="EquippedTorch" unique_id=923914507]
+position = Vector2(4.7499995, -3)
+scale = Vector2(0.45312497, 0.4375)
+sprite_frames = SubResource("SpriteFrames_smehm")
+animation = &"idle"
+autoplay = "idle"
+frame = 2
+frame_progress = 0.87167126
+
+[node name="TorchLight" type="PointLight2D" parent="EquippedTorch" unique_id=1325307985]
+position = Vector2(5, -4)
+color = Color(0.61878633, 0.40326527, 0.07595832, 1)
+texture = SubResource("GradientTexture2D_3v2ag")
+texture_scale = 2.5

@@ -24,5 +24,5 @@ func interact(_player):
 func unlock_door():
 	is_unlocked = true
 	door_collision.set_deferred("disabled", true)
-	door_visual.modulated = Color(0.5, 0.8, 0.5)
-	print(door_name, "unlocked!")
+	door_visual.modulate = Color(0.5, 0.8, 0.5, 0.55)
+	print(door_name,  "unlocked!")
