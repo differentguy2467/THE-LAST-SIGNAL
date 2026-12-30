@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bp73b3mxs3mfs" path="res://assets/rpg-pixel-pack-main/buildings/inns/inn_tavern.png" id="17_7t5mc"]
 [ext_resource type="Script" uid="uid://cirtrb6nn3boe" path="res://scripts/entrance_area.gd" id="18_2lf6f"]
 [ext_resource type="PackedScene" uid="uid://belg1rdpubx1b" path="res://scenes/interaction/collectible_item.tscn" id="22_oo54l"]
+[ext_resource type="PackedScene" uid="uid://6se10kfsxbfw" path="res://scenes/interaction/KeyItem.tscn" id="23_kpybi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
 size = Vector2(1330, 48)
@@ -2730,6 +2731,10 @@ position = Vector2(-115, 29)
 
 [node name="WorldDarkness" type="CanvasModulate" parent="." unique_id=977578643]
 color = Color(0.27058825, 0.29411766, 0.3764706, 1)
+
+[node name="CollectibleItem2" parent="." unique_id=1201456652 instance=ExtResource("23_kpybi")]
+z_index = 3
+position = Vector2(-53, 11)
 
 [connection signal="body_entered" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_exited"]

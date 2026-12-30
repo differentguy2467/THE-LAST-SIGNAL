@@ -240,5 +240,9 @@ theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 4
 
+[node name="ItemDescription" type="Label" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer" unique_id=97154332]
+layout_mode = 2
+text = "Select an item to view its description."
+
 [node name="InventoryAnimation" type="AnimationPlayer" parent="HUDContainer/InventoryPanel" unique_id=628256618]
 libraries/ = SubResource("AnimationLibrary_or0tx")
