@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgm0qbp2oa66j"]
 
-[ext_resource type="Script" uid="uid://crjmqvjs0vscw" path="res://scripts/player_hud.gd" id="1_mlvnn"]
-[ext_resource type="Script" uid="uid://cla3vjbv5wxec" path="res://scripts/inventory_ui.gd" id="2_iraov"]
+[ext_resource type="Script" uid="uid://crjmqvjs0vscw" path="res://scripts/Player/player_hud.gd" id="1_mlvnn"]
+[ext_resource type="Script" uid="uid://cla3vjbv5wxec" path="res://scripts/UI/inventory_ui.gd" id="2_iraov"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pulgh"]
 bg_color = Color(0.1254902, 0.13725491, 0.14901961, 1)

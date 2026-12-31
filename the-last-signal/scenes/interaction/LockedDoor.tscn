@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dpwllsuwuaual"]
 
-[ext_resource type="Script" uid="uid://b32s01nkj8lkc" path="res://scripts/door_interaction.gd" id="2_xbox1"]
+[ext_resource type="Script" uid="uid://b32s01nkj8lkc" path="res://scripts/Items/door_interaction.gd" id="2_xbox1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1r1vf"]
 size = Vector2(31, 22)

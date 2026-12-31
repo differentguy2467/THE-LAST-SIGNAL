@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6se10kfsxbfw"]
 
-[ext_resource type="Script" uid="uid://dolkfwlakbwam" path="res://scripts/collectible_item.gd" id="1_qt8tv"]
+[ext_resource type="Script" uid="uid://dolkfwlakbwam" path="res://scripts/Items/collectible_item.gd" id="1_qt8tv"]
 [ext_resource type="Texture2D" uid="uid://b8uxyvko3cg5i" path="res://assets/rpg-pixel-pack-main/equipment/key.png" id="2_qt8tv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s5oeu"]

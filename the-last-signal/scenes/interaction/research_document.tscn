@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bg1ogforuy1pl"]
 
-[ext_resource type="Script" uid="uid://uym6hffhd04d" path="res://scripts/research_document.gd" id="1_8niol"]
+[ext_resource type="Script" uid="uid://uym6hffhd04d" path="res://scripts/Items/research_document.gd" id="1_8niol"]
 [ext_resource type="Texture2D" uid="uid://bib2lrsmqr3ed" path="res://assets/rpg-pixel-pack-main/equipment/note1.png" id="2_0s4iv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_einn8"]

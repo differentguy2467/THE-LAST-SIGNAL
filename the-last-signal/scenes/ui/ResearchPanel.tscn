@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://db3kd7p3cu848"]
 
-[ext_resource type="Script" uid="uid://d375lkgp22d2b" path="res://scripts/research_panel.gd" id="1_afmna"]
+[ext_resource type="Script" uid="uid://d375lkgp22d2b" path="res://scripts/UI/research_panel.gd" id="1_afmna"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8ju1"]
 corner_radius_top_left = 8

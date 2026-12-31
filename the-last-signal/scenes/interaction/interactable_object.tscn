@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tkv7hv7i5458"]
 
-[ext_resource type="Script" uid="uid://de60esugjosha" path="res://scripts/interactable_object.gd" id="1_gknyc"]
+[ext_resource type="Script" uid="uid://de60esugjosha" path="res://scripts/Items/interactable_object.gd" id="1_gknyc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l4b03"]
 

@@ -2,6 +2,9 @@ extends Node
 
 var return_to_house: bool = false
 var entering_house: bool = false
+var return_to_tower: bool = false
+var entering_tower:bool = false
+
 var inventory: Dictionary = {}
 
 signal inventory_changed

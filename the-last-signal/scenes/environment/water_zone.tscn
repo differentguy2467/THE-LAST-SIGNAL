@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1kmx2a2k4ubb"]
 
-[ext_resource type="Script" uid="uid://61f2kuftkonb" path="res://scripts/water_zone.gd" id="1_k4c1y"]
+[ext_resource type="Script" uid="uid://61f2kuftkonb" path="res://scripts/Environment/water_zone.gd" id="1_k4c1y"]
 
 [sub_resource type="GDScript" id="GDScript_7qyla"]
 

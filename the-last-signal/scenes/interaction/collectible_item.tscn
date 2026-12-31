@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://belg1rdpubx1b"]
 
-[ext_resource type="Script" uid="uid://dolkfwlakbwam" path="res://scripts/collectible_item.gd" id="1_8hqcm"]
+[ext_resource type="Script" uid="uid://dolkfwlakbwam" path="res://scripts/Items/collectible_item.gd" id="1_8hqcm"]
 [ext_resource type="Texture2D" uid="uid://rglnqvh51rf7" path="res://assets/rpg-pixel-pack-main/animations/torches/torch_stand.png" id="2_f3bow"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rreok"]
