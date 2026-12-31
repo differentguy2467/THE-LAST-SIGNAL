@@ -8,7 +8,8 @@ func _on_body_entered(body):
 		
 func _on_body_exited(body):
 	if body.is_in_group("player"):
-		player_near_door = true
+		player_near_door = false
+	
 
 func _process(_delta):
 	if player_near_door and Input.is_action_just_pressed("interact"):

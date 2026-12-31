@@ -482,6 +482,7 @@ position = Vector2(-1, -5.5)
 shape = SubResource("RectangleShape2D_n3ett")
 
 [node name="EnteranceGreen" type="Sprite2D" parent="TowerEntrance" unique_id=1702093786]
+z_index = 2
 position = Vector2(-1, -4.000001)
 scale = Vector2(1.9354843, 2.0833333)
 texture = ExtResource("8_jq6mg")

@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://be7pnbxu5dasm" path="res://assets/rpg-pixel-pack-main/buildings/wizard_towers/tower_dark.png" id="16_dss4m"]
 [ext_resource type="Texture2D" uid="uid://bp73b3mxs3mfs" path="res://assets/rpg-pixel-pack-main/buildings/inns/inn_tavern.png" id="17_7t5mc"]
 [ext_resource type="Script" uid="uid://cirtrb6nn3boe" path="res://scripts/Interiors/House/house_entrance.gd" id="18_2lf6f"]
+[ext_resource type="Script" uid="uid://jmxwb3qq2ems" path="res://scripts/Interiors/Castle/castle_entrance.gd" id="18_kpybi"]
 [ext_resource type="Script" uid="uid://b17p1agtpmj7m" path="res://scripts/Interiors/Tower/tower_area2D.gd" id="21_oo54l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
@@ -1205,6 +1206,9 @@ texture = ExtResource("3_4wyf3")
 
 [sub_resource type="TileSet" id="TileSet_y8k8q"]
 sources/1 = SubResource("TileSetAtlasSource_4wyf3")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oo54l"]
+size = Vector2(20, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l4b03"]
 size = Vector2(20, 27)
@@ -2679,6 +2683,14 @@ texture = ExtResource("14_o8fc1")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Buildings/B1/StaticBody2D" unique_id=102572783]
 polygon = PackedVector2Array(-31, -17, -31, 36, -10, 36, 9, 36, 10, 13, 25, 13, 25, 35, 65, 36, 66, -16, 43, -16, 44, -2, 38, -2, 38, -26, -1, -27, -3, 0, -10, 0, -10, -18)
 
+[node name="Area2D" type="Area2D" parent="Buildings/B1" unique_id=1579241297]
+position = Vector2(17, 38)
+script = ExtResource("18_kpybi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Buildings/B1/Area2D" unique_id=1689607620]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_oo54l")
+
 [node name="B2" type="Node2D" parent="Buildings" unique_id=483722628]
 position = Vector2(58, -340)
 
@@ -2737,9 +2749,14 @@ position = Vector2(52, -305)
 [node name="TowerExitSpawn" type="Marker2D" parent="." unique_id=189487660]
 position = Vector2(-404, 269)
 
+[node name="CastleExitSpawn" type="Marker2D" parent="." unique_id=938668877]
+position = Vector2(-83, -390)
+
 [node name="WorldDarkness" type="CanvasModulate" parent="." unique_id=977578643]
 color = Color(0.27058825, 0.29411766, 0.3764706, 1)
 
+[connection signal="body_entered" from="Buildings/B1/Area2D" to="Buildings/B1/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Buildings/B1/Area2D" to="Buildings/B1/Area2D" method="_on_body_exited"]
 [connection signal="body_entered" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_entered"]
 [connection signal="body_exited" from="Buildings/B2/EntranceArea" to="Buildings/B2/EntranceArea" method="_on_body_exited"]
 [connection signal="body_entered" from="Buildings/B3/Area2D" to="Buildings/B3/Area2D" method="_on_body_entered"]

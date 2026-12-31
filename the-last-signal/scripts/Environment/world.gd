@@ -9,5 +9,9 @@ func _ready():
 		$Player.global_position = $TowerExitSpawn.global_position
 		GameManager.return_to_tower = false
 		
+	if GameManager.return_to_castle:
+		$Player.global_position = $CastleExitSpawn.global_position
+		GameManager.return_to_castle = false
+		
 
   
