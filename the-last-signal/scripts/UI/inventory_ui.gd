@@ -5,6 +5,8 @@ extends PanelContainer
 @onready var close_button: Button = $MarginContainer/VBoxContainer/HBoxContainer/CloseButton
 @onready var inventory_animation = $InventoryAnimation
 @onready var description_label: Label = $MarginContainer/VBoxContainer/ItemDescription
+@onready var equip_button: Button = $MarginContainer/VBoxContainer/EquipButton
+
 var selected_item_id: String = ""
 var item_icons = {
 	"outskirts_key": preload("res://assets/rpg-pixel-pack-main/equipment/key.png"),
@@ -14,7 +16,8 @@ var item_icons = {
 var item_descriptions = {
 	"torch": "Provides light in dark areas.",
 	"outskirts_key": "The key that unlocks the next chapter.",
-	"research_paper": "Contains information about the mysterious signal."
+	"research_paper": "Contains information about the mysterious signal.",
+	"bat": "A sturdy bat. Useful for defending yourself against hostile enemies. Press A to attack."
 }
 
 func _ready():
@@ -37,6 +40,17 @@ func _ready():
 	torch_icon.region = Rect2(0, 0, torch_sheet.get_width() / 4, torch_sheet.get_height())
 	
 	item_icons["torch"] = torch_icon
+	
+	var bat_sheet = preload("res://assets/PostApocalypse_AssetPack_v1.1.2/Character/Bat/Bat_down_idle-and-run-Sheet6.png")
+	
+	var bat_icon = AtlasTexture.new()
+	bat_icon.atlas = bat_sheet
+	bat_icon.region = Rect2(0, 0, 17, 11)
+	
+	item_icons["bat"] = bat_icon
+	
+	equip_button.pressed.connect(equip_selected_item)
+	equip_button.disabled = true
 
 func open_inventory():
 	visible = true
@@ -126,6 +140,7 @@ func _on_slot_input(event: InputEvent, item_id: String):
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			selected_item_id = item_id
+			update_equip_button()
 			update_slot_highlights()
 			
 			description_label.text = item_descriptions.get(
@@ -139,3 +154,30 @@ func update_slot_highlights():
 			style.border_color = Color("#f1c75b")
 		else:
 			style.border_color = Color("#65747b")
+
+func equip_selected_item():
+	if selected_item_id == "":
+		return
+		
+	if selected_item_id == "bat":
+		if GameManager.equipped_item == "bat":
+			GameManager.equipped_item = ""
+			print("Bat unequipped!")
+		else:
+			GameManager.equipped_item = "bat"
+			print("Bat equipped!")
+			
+	update_equip_button()
+	
+func update_equip_button():
+	if selected_item_id == "bat":
+		if GameManager.equipped_item == "bat":
+			equip_button.text = "Unequip"
+		else:
+			equip_button.text = "Equip"
+			
+		equip_button.disabled = false
+	else:
+		equip_button.text = "Equip"
+		equip_button.disabled = true
+		

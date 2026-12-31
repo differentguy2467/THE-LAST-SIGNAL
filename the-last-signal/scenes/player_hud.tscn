@@ -244,5 +244,10 @@ columns = 4
 layout_mode = 2
 text = "Select an item to view its description."
 
+[node name="EquipButton" type="Button" parent="HUDContainer/InventoryPanel/MarginContainer/VBoxContainer" unique_id=401000165]
+layout_mode = 2
+text = "Equip
+"
+
 [node name="InventoryAnimation" type="AnimationPlayer" parent="HUDContainer/InventoryPanel" unique_id=628256618]
 libraries/ = SubResource("AnimationLibrary_or0tx")

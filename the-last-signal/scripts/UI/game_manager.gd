@@ -7,6 +7,7 @@ var entering_tower:bool = false
 var return_to_castle: bool = false
 var entering_castle: bool = false
 var inventory: Dictionary = {}
+var equipped_item: String = ""
 
 signal inventory_changed
 

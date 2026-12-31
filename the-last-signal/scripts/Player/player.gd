@@ -6,6 +6,10 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $Sprite2D
 @onready var water_overlay: Sprite2D = $WaterOverlay
 @onready var player_hud = $PlayerHUD
+@onready var weapon_sprite: AnimatedSprite2D = $WeaponHolder/WeaponSprite
+
+var is_attacking: bool = false
+
 @export var max_health: float = 100.0
 var health: float = 100.0
 @export var max_energy: float = 100.0
@@ -50,15 +54,32 @@ func _physics_process(delta):
 
 	var current_speed = water_speed if in_water else speed
 
-	velocity = direction * current_speed
+	if Input.is_action_just_pressed("attack"):
+		attack()
+	if Input.is_action_just_released("attack"):
+		stop_attack()
+		
+	if is_attacking:
+		velocity = Vector2.ZERO
+		if animated_sprite.animation != "idle":
+			animated_sprite.play("idle")
+		
+	
+	else:
+		velocity = direction * current_speed
+		update_animation(direction)
+	
 	move_and_slide()
-
-	update_animation(direction)
+	
+	if not is_attacking:
+		update_weapon_animation()
 	
 	if Input.is_action_just_pressed("toggle_torch"):
 		toggle_torch()
 		
 	update_torch_position()
+	
+	
 
 func update_animation(direction: Vector2):
 	if direction == Vector2.ZERO:
@@ -80,14 +101,22 @@ func update_animation(direction: Vector2):
 	animated_sprite.play("walk_" + last_direction)
 	
 func update_player_hud():
+	
+	
 	player_hud.update_hud(
 		health,
 		max_health,
 		energy,
 		max_energy
 	)
+	
 func _ready():
 	update_player_hud()
+	
+	weapon_sprite.visible = GameManager.equipped_item == "bat"
+	
+	weapon_sprite.animation_finished.connect(_on_weapon_animation_finished)
+	
 
 @onready var interaction_area: Area2D = $InteractionArea
 
@@ -136,3 +165,63 @@ func update_torch_position():
 			equipped_torch.position = Vector2(-10,0)
 		"right":
 			equipped_torch.position = Vector2(1,0)
+
+func attack():
+	if GameManager.equipped_item != "bat":
+		return
+		
+	if is_attacking:
+		return
+		
+	is_attacking = true
+	velocity = Vector2.ZERO
+	weapon_sprite.visible = true
+	
+	var attack_animation = ""
+	
+	match last_direction:
+		"down":
+			attack_animation = "down_attack"
+		"up":
+			attack_animation = "up_attack"
+		"left":
+			attack_animation = "side_left_attack"
+		"right":
+			attack_animation = "side_right_attack"
+			
+	weapon_sprite.play(attack_animation)
+
+func update_weapon_animation():
+	if GameManager.equipped_item != "bat":
+		weapon_sprite.visible = false
+		return
+		
+	weapon_sprite.visible = true
+	
+	var idle_animation = ""
+	
+	match last_direction:
+		"down":
+			idle_animation = "down_idle"
+		"up":
+			idle_animation = "up_idle"
+		"left":
+			idle_animation = "side_left_idle"
+		"right":
+			idle_animation = "side_right_idle"
+			
+	if weapon_sprite.animation != idle_animation:
+		weapon_sprite.play(idle_animation)
+
+func _on_weapon_animation_finished():
+	if is_attacking:
+		is_attacking = false
+		update_weapon_animation()
+
+func stop_attack():
+	if not is_attacking:
+		return
+		
+	is_attacking = false
+	weapon_sprite.stop()
+	update_weapon_animation()
