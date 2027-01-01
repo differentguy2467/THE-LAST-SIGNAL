@@ -219,9 +219,19 @@ func _on_weapon_animation_finished():
 		update_weapon_animation()
 
 func stop_attack():
+	
 	if not is_attacking:
 		return
 		
 	is_attacking = false
 	weapon_sprite.stop()
 	update_weapon_animation()
+	
+func take_damage(amount: int):
+	health = max(health - amount, 0)
+	update_player_hud()
+	
+	print("Player health: ", health)
+	
+	if health <= 0:
+		print("Player defeated!")

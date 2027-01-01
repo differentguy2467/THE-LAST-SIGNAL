@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://cirtrb6nn3boe" path="res://scripts/Interiors/House/house_entrance.gd" id="18_2lf6f"]
 [ext_resource type="Script" uid="uid://jmxwb3qq2ems" path="res://scripts/Interiors/Castle/castle_entrance.gd" id="18_kpybi"]
 [ext_resource type="Script" uid="uid://b17p1agtpmj7m" path="res://scripts/Interiors/Tower/tower_area2D.gd" id="21_oo54l"]
+[ext_resource type="PackedScene" uid="uid://bcqoba1to2tbj" path="res://scenes/enemy.tscn" id="24_ctatt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
 size = Vector2(1330, 48)
@@ -2754,6 +2755,10 @@ position = Vector2(-83, -390)
 
 [node name="WorldDarkness" type="CanvasModulate" parent="." unique_id=977578643]
 color = Color(0.27058825, 0.29411766, 0.3764706, 1)
+
+[node name="Enemy_1" parent="." unique_id=1232685756 instance=ExtResource("24_ctatt")]
+z_index = 6
+position = Vector2(-77, 59)
 
 [connection signal="body_entered" from="Buildings/B1/Area2D" to="Buildings/B1/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Buildings/B1/Area2D" to="Buildings/B1/Area2D" method="_on_body_exited"]
