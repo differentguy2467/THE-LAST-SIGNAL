@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@export var max_health: int = 40
+var health: int = 40
 @export var move_speed: float = 65.0
 @export var detection_range: float = 150.0
 @export var attack_range: float = 30.0
@@ -156,3 +158,36 @@ func finish_attack():
 	if not is_dead:
 		update_idle_animation()
 	
+func take_damage(amount: int):
+	if is_dead:
+		return
+		
+	health -= amount
+	print("Enemy health: ",health)
+	
+	if health <= 0:
+		die()
+		
+func die():
+	if is_dead:
+		return
+		
+	is_dead = true
+	is_attacking = false
+	velocity = Vector2.ZERO
+	
+	$CollisionShape2D.set_deferred("disabled", true)
+	
+	var death_animation = ""
+	
+	match last_direction:
+		"left", "up":
+			death_animation = "side_left_death"
+		"right", "down":
+			death_animation = "side_right_death"
+			 
+	animated_sprite.play(death_animation)
+	
+	await animated_sprite.animation_finished
+	
+	queue_free()

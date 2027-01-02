@@ -729,6 +729,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4b03"]
+size = Vector2(22, 22)
+
 [node name="Player" type="CharacterBody2D" unique_id=452495305 groups=["interactables", "player"]]
 script = ExtResource("1_3vyb7")
 speed = 80.0
@@ -765,6 +768,7 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_l4b03")
 
 [node name="EquippedTorch" type="Node2D" parent="." unique_id=1038516985]
+visible = false
 
 [node name="TorchSprite" type="AnimatedSprite2D" parent="EquippedTorch" unique_id=923914507]
 position = Vector2(4.7499995, -3)
@@ -789,3 +793,10 @@ scale = Vector2(0.7656256, 0.75390613)
 sprite_frames = SubResource("SpriteFrames_dt7fs")
 animation = &"down_idle"
 autoplay = "down_idle"
+
+[node name="BatHitbox" type="Area2D" parent="WeaponHolder" unique_id=195468937]
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponHolder/BatHitbox" unique_id=2046796915]
+shape = SubResource("RectangleShape2D_l4b03")

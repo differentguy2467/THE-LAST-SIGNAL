@@ -7,7 +7,11 @@ extends CharacterBody2D
 @onready var water_overlay: Sprite2D = $WaterOverlay
 @onready var player_hud = $PlayerHUD
 @onready var weapon_sprite: AnimatedSprite2D = $WeaponHolder/WeaponSprite
+@onready var bat_hitbox: Area2D = $WeaponHolder/BatHitbox
 
+var hit_enemies: Array = []
+@export var min_bat_damage:int = 15
+@export var max_bat_damage: int = 25
 var is_attacking: bool = false
 
 @export var max_health: float = 100.0
@@ -78,8 +82,6 @@ func _physics_process(delta):
 		toggle_torch()
 		
 	update_torch_position()
-	
-	
 
 func update_animation(direction: Vector2):
 	if direction == Vector2.ZERO:
@@ -99,7 +101,7 @@ func update_animation(direction: Vector2):
 			last_direction = "up"
 			
 	animated_sprite.play("walk_" + last_direction)
-	
+
 func update_player_hud():
 	
 	
@@ -109,7 +111,7 @@ func update_player_hud():
 		energy,
 		max_energy
 	)
-	
+
 func _ready():
 	update_player_hud()
 	
@@ -117,6 +119,7 @@ func _ready():
 	
 	weapon_sprite.animation_finished.connect(_on_weapon_animation_finished)
 	
+	bat_hitbox.body_entered.connect(_on_bat_hitbox_body_entered)
 
 @onready var interaction_area: Area2D = $InteractionArea
 
@@ -174,6 +177,9 @@ func attack():
 		return
 		
 	is_attacking = true
+	hit_enemies.clear()
+	bat_hitbox.monitoring = true
+	
 	velocity = Vector2.ZERO
 	weapon_sprite.visible = true
 	
@@ -216,6 +222,7 @@ func update_weapon_animation():
 func _on_weapon_animation_finished():
 	if is_attacking:
 		is_attacking = false
+		bat_hitbox.monitoring = false
 		update_weapon_animation()
 
 func stop_attack():
@@ -224,9 +231,10 @@ func stop_attack():
 		return
 		
 	is_attacking = false
+	bat_hitbox.monitoring = false
 	weapon_sprite.stop()
 	update_weapon_animation()
-	
+
 func take_damage(amount: int):
 	health = max(health - amount, 0)
 	update_player_hud()
@@ -235,3 +243,15 @@ func take_damage(amount: int):
 	
 	if health <= 0:
 		print("Player defeated!")
+
+func _on_bat_hitbox_body_entered(body):
+	if not body.is_in_group("enemies"):
+		return
+		
+	if hit_enemies.has(body):
+		return
+		
+	hit_enemies.append(body)
+	var damage = randi_range(min_bat_damage, max_bat_damage)
+	body.take_damage(damage)
+	print("Bat dealt ", damage, "damage!")
